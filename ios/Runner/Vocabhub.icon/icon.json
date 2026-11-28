@@ -1,0 +1,98 @@
+{
+  "fill" : {
+    "solid" : "display-p3:0.04314,0.12157,0.09020,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "3-tabs.svg",
+          "name" : "3-tabs",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              6.630000000000109
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    },
+    {
+      "layers" : [
+        {
+          "image-name" : "2-details.svg",
+          "name" : "2-details",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -21,
+              -9.36999999999989
+            ]
+          }
+        }
+      ],
+      "position" : {
+        "scale" : 1,
+        "translation-in-points" : [
+          21,
+          16
+        ]
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    },
+    {
+      "layers" : [
+        {
+          "image-name" : "1-book.svg",
+          "name" : "1-book",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -21,
+              -9.36999999999989
+            ]
+          }
+        }
+      ],
+      "position" : {
+        "scale" : 1,
+        "translation-in-points" : [
+          21,
+          16
+        ]
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : [
+      "iOS"
+    ]
+  }
+}
