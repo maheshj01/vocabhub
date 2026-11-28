@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vocabhub/constants/strings.dart';
 import 'package:vocabhub/models/word.dart';
 import 'package:vocabhub/services/services.dart';
+import 'package:vocabhub/services/services/home_widget_service.dart';
 import 'package:vocabhub/services/services/service_base.dart';
 import 'package:vocabhub/utils/logger.dart';
 import 'package:vocabhub/utils/utility.dart';
@@ -24,6 +25,9 @@ class DashboardService extends ServiceBase {
 
   Future<void> setPublishedWord(Word word) async {
     await _sharedPreferences.setString(kwordOfTheDay, jsonEncode(word.toJson()));
+    // Every resolved word of the day passes through here; keep the home
+    // screen widget in step. Not awaited: the widget must not slow the UI.
+    HomeWidgetService.updateWordOfTheDay(word);
   }
 
   Future<Response> publishWod(Word word) async {

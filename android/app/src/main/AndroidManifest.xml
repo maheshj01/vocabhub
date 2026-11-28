@@ -46,6 +46,19 @@
             </intent-filter>
         </activity>
 
+        <!-- Word of the day home screen widget (HomeWidgetService feeds it). -->
+        <receiver
+            android:name=".WordOfTheDayWidgetProvider"
+            android:label="@string/wod_widget_name"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/wod_widget_info" />
+        </receiver>
+
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/launcher_icon" />

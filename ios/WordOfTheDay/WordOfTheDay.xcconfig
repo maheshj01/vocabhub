@@ -1,0 +1,3 @@
+// Gives the extension FLUTTER_BUILD_NAME / FLUTTER_BUILD_NUMBER so its version
+// matches the app's (Info.plist), without pulling in the Runner's Pods config.
+#include "../Flutter/Generated.xcconfig"

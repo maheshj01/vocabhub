@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wod_widget_description">Today\'s word, its meaning and an example.</string>
+    <string name="wod_widget_label">WORD OF THE DAY</string>
+    <string name="wod_widget_label_short">TODAY</string>
+    <string name="wod_widget_empty_word">VocabHub</string>
+    <string name="wod_widget_empty_meaning">Open the app to get today\'s word.</string>
+    <string name="wod_widget_name">Word of the Day</string>
+    <string name="wod_widget_sample_word">INSULAR</string>
+    <string name="wod_widget_sample_meaning">Ignorant of or uninterested in cultures, ideas, or peoples outside one\'s own experience.</string>
+</resources>
