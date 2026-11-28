@@ -1,0 +1,81 @@
+# wharf.yaml — project settings for wharf (https://github.com/maheshj01/wharf)
+# Every key is optional; delete what you don't need.
+# Preview release commands without building: wharf release --dry-run
+
+# Store credentials live in ~/.wharf/accounts/<name>/ (never in this repo).
+# Pick the account this app uploads with; without it wharf uses "default".
+# account: default
+# Or one per store, when the Apple team and Play account differ:
+# account:
+#   ios: my-apple-team
+#   android: my-play-account
+
+android:
+  # Application ID for Google Play uploads. Defaults to applicationId in
+  # android/app/build.gradle.
+  package_name: com.vocabhub.app
+
+ios:
+  package_name: com.wml.vocabhub
+
+release:
+  # --dart-define values for every release build (iOS and Android).
+  # dart_defines:
+  #   API_URL: https://api.example.com
+
+  # Yes/no questions asked on each `wharf release`. Each answer becomes
+  # --dart-define=NAME=true|false and is available as ${NAME} in commands.
+  # prompts:
+  #   - name: SHOW_DEBUG_MENU
+  #     prompt: Show debug menu in the app?
+  #     default: false
+
+  ios:
+    # Same as `make shorebird_release_ios`: a Shorebird release builds the IPA
+    # for `wharf upload ios` and keeps the build patchable over the air.
+    command: shorebird release ios
+    # Extra arguments appended to the command.
+    # env.json holds the secrets (gitignored); the Flutter version matches
+    # FLUTTER_VERSION in the Makefile.
+    args:
+      - --dart-define-from-file=env.json
+      - --flutter-version=3.47.7
+    # args:
+    #   - --obfuscate
+    #   - --split-debug-info=build/symbols
+    #   - --export-options-plist=ios/ExportOptions.plist
+    # --dart-define values for iOS only (override release.dart_defines).
+    # dart_defines:
+    #   KEY: Hello
+    # Shell commands run before / after the build (${NAME} is replaced with
+    # dart-define values). A failing `before` stops the release; a failing
+    # `after` only warns.
+    # before:
+    #   - cd ios && pod install
+    # after:
+    #   - make upload_dsym_ios
+
+  android:
+    # Same as `make shorebird_release_android` (builds the app bundle).
+    command: shorebird release android
+    args:
+      - --dart-define-from-file=env.json
+      - --flutter-version=3.47.7
+    # args:
+    #   - --obfuscate
+    #   - --split-debug-info=build/symbols
+    # dart_defines:
+    #   KEY: Hello
+    # before: []
+    # after: []
+
+  # Not using flutter build directly? Any shell command works; dart-defines
+  # are then only available as ${NAME}, e.g.
+  #   command: make release_ios SHOW_DEBUG_MENU=${SHOW_DEBUG_MENU}
+
+version:
+  # Files besides pubspec.yaml that hold the app version; {version} marks
+  # where it goes. Rewritten by `wharf version` / `wharf release`.
+  # files:
+  #   - path: lib/constants.dart
+  #     pattern: "static const String appVersion = '{version}';"
