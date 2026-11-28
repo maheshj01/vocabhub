@@ -1,4 +1,13 @@
-### 0.8.0+33 Unreleased
+### 0.8.3+36 Unpublished
+
+### 0.8.2+35 Nov 28, 2026
+- Add support for homescreen widgets
+- Update App Icon for iOS
+
+### 0.8.1+34 Jul 14, 2026
+- Minor bug fixes
+
+### 0.8.0+33 Jul 13, 2026
 - Revamp UI for App Surface
 - Improve splashscreen and onboarding experience
 - Add Phone Authentication
