@@ -21,7 +21,7 @@ DART := $(shell which dart)
 # `make run ENV_FILE=env.staging.json`.
 ENV_FILE ?= env.json
 
-FLUTTER_VERSION := 3.44.4
+FLUTTER_VERSION := 3.47.7
 
 start-devtools:
 	$(FLUTTER) pub global run devtools

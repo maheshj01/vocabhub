@@ -118,3 +118,6 @@ ios/build/Pods.build
 release.md
 .agents/*
 skills-lock.json
+
+# Kotlin compiler session/cache files
+android/.kotlin/

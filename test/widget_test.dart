@@ -1,29 +1,61 @@
-// This is a basic Flutter widget test.
+// Unit tests for pure model and extension logic.
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility that Flutter provides. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// The full app (`VocabApp`) needs Firebase and Supabase at startup, so it is
+// exercised by `integration_test/app_test.dart` rather than here.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vocabhub/main.dart';
+import 'package:vocabhub/models/word.dart';
+import 'package:vocabhub/utils/extensions.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(VocabApp());
+  group('Word JSON', () {
+    test('round-trips through toJson/fromJson', () {
+      final word = Word(
+        '1',
+        'ephemeral',
+        'lasting for a very short time',
+        synonyms: ['fleeting', 'transient'],
+        examples: ['fame is ephemeral'],
+        mnemonics: ['E-for-ever? no, ephemeral'],
+        created_at: DateTime.utc(2024, 1, 2),
+      );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      final decoded = Word.fromJson(word.toJson());
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      expect(decoded.equals(word), isTrue);
+      expect(decoded.id, '1');
+      expect(decoded.created_at, DateTime.utc(2024, 1, 2));
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('fromEditHistoryJson reads word_id and tolerates missing lists', () {
+      final word = Word.fromEditHistoryJson({
+        'word_id': 'abc',
+        'word': 'laconic',
+        'meaning': 'using few words',
+      });
+
+      expect(word.id, 'abc');
+      expect(word.synonyms, isEmpty);
+      expect(word.examples, isEmpty);
+      expect(word.created_at, isNull);
+    });
+  });
+
+  group('StringExtension.initals', () {
+    test('takes the first letter of each word, upper-cased', () {
+      expect('grace hopper'.initals(), 'GH');
+    });
+
+    test('ignores extra spaces and blank input', () {
+      expect('  ada   lovelace '.initals(), 'AL');
+      expect(''.initals(), '');
+      expect('   '.initals(), '');
+    });
+  });
+
+  test('ListContains.containsWord matches on the word text', () {
+    final list = [Word('1', 'apt', 'suitable')];
+    expect(list.containsWord(Word('2', 'apt', 'different meaning')), isTrue);
+    expect(list.containsWord(Word('3', 'inept', 'unskilled')), isFalse);
   });
 }

@@ -36,9 +36,19 @@ class ProfileController extends ChangeNotifier {
   ProfileState _state = ProfileState.loading();
   ProfileState get state => _state;
 
+  bool _disposed = false;
+
   void _emit(ProfileState next) {
     _state = next;
-    notifyListeners();
+    // A load can complete after the profile screen was torn down (e.g. the
+    // navbar rebuilt on sign-in); notifying then throws.
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   /// Initial load: the profile, then its contribution stats.

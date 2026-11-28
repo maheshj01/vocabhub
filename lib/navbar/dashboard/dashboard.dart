@@ -649,7 +649,11 @@ class _SyncBanner extends ConsumerWidget {
         ? "You're tracking $total ${total == 1 ? 'word' : 'words'} on this device — sign in to sync everywhere."
         : 'Sign in to save your progress across devices.';
     return _CardShell(
-      onTap: () => Navigate.push(context, AppSignIn()),
+      // Replace the whole stack rather than pushing on top: the guest
+      // AdaptiveLayout must be disposed *before* sign-in builds the member
+      // one. navbar_router keeps global state, and a stale NavbarRouter
+      // disposing after the new one has initialised wipes it (blank body).
+      onTap: () => Navigate.pushAndPopAll(context, AppSignIn()),
       color: colorScheme.primaryContainer,
       child: Row(
         children: [

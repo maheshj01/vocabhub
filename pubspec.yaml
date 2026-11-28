@@ -54,6 +54,7 @@ dependencies:
 dev_dependencies:
   build_runner: ^2.15.0
   flutter_launcher_icons: "^0.14.4"
+  flutter_native_splash: ^2.4.8
   flutter_test:
     sdk: flutter
   integration_test:
@@ -69,6 +70,16 @@ flutter_launcher_icons:
     generate: true
     image_path: "assets/icon.png"
     background_color: "#F9F9F9"
+# Native launch screen (shown before Flutter draws its first frame). Matches the
+# in-app SplashScreen background so the hand-off is seamless.
+# Regenerate after changing: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#0B1F17"
+  image: assets/splash/splash_logo.png
+  android: false # Android keeps its original launch screen
+  ios: true
+  web: false
+
 flutter:
   uses-material-design: true
 

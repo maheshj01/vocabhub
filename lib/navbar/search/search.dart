@@ -245,9 +245,9 @@ class WordTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final randomColor = Colors.primaries[index % Colors.primaries.length].withOpacity(0.8);
+    final randomColor = Colors.primaries[index % Colors.primaries.length].withValues(alpha: 0.8);
     final randomDarkColor =
-        Colors.primaries[index % Colors.primaries.length].shade900.withOpacity(0.8);
+        Colors.primaries[index % Colors.primaries.length].shade900.withValues(alpha: 0.8);
     return GestureDetector(
         onTap: () {
           Navigate.push(
@@ -255,7 +255,8 @@ class WordTile extends ConsumerWidget {
               WordListPage(
                   title: "Words With Letter $title (${wordList!.length})",
                   hasTrailing: false,
-                  words: wordList!));
+                  words: wordList!),
+              isRootNavigator: false);
         },
         child: Container(
             alignment: Alignment.center,

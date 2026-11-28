@@ -6,6 +6,12 @@ analyzer:
   errors:
     todo: info
     include_file_not_found: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - macos/**
 linter:
   rules:
     - avoid_function_literals_in_foreach_calls
